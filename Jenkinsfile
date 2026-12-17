@@ -5,14 +5,14 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Getting Vehicle Service Management source code from GitHub'
+                echo 'Getting source code from GitHub'
                 checkout scm
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Vehicle Service Management Docker Image'
+                echo 'Building Docker image'
 
                 bat 'docker build -t vehicle-service-app:%BUILD_NUMBER% -t vehicle-service-app:latest .'
             }
@@ -38,7 +38,7 @@ pipeline {
 
         stage('Selenium Automated Testing') {
             steps {
-                echo 'Running Selenium Automated Tests'
+                echo 'Running Selenium automated tests'
 
                 bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -u tests\\test_website.py'
             }

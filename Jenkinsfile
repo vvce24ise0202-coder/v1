@@ -12,7 +12,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker image'
+                echo 'Building Vehicle Service Management Docker Image'
 
                 bat 'docker build -t vehicle-service-app:%BUILD_NUMBER% -t vehicle-service-app:latest .'
             }
